@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_blank" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,400&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#101320;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-fixed-dim": "#d0bcff", "on-secondary-fixed-variant": "#5516be", "on-secondary": "#3c0091", "tertiary-fixed-dim": "#ffb95f", "on-secondary-container": "#c4abff", "on-tertiary-container": "#563400", "on-primary-fixed": "#001f26", "surface-tint": "#4cd7f6", "surface-bright": "#363847", "primary": "#4cd7f6", "surface-container-low": "#181b28", "surface-dim": "#101320", "inverse-primary": "#00687a", "surface-container-high": "#262937", "surface-container-lowest": "#0a0d1a", "on-background": "#e0e1f4", "inverse-surface": "#e0e1f4", "on-secondary-fixed": "#23005c", "outline-variant": "#3d494c", "surface-variant": "#313443", "on-error-container": "#ffdad6", "on-primary": "#003640", "error": "#ffb4ab", "on-primary-container": "#00424f", "on-primary-fixed-variant": "#004e5c", "secondary": "#d0bcff", "primary-fixed-dim": "#4cd7f6", "on-surface-variant": "#bcc9cd", "on-tertiary-fixed-variant": "#653e00", "tertiary-container": "#e79400", "tertiary-fixed": "#ffddb8", "background": "#101320", "surface": "#101320", "surface-container-highest": "#313443", "tertiary": "#ffb95f", "on-surface": "#e0e1f4", "surface-container": "#1c1f2d", "outline": "#869397", "inverse-on-surface": "#2d303e", "primary-container": "#06b6d4", "secondary-container": "#571bc1", "on-tertiary": "#472a00", "on-error": "#690005", "on-tertiary-fixed": "#2a1700", "primary-fixed": "#acedff", "error-container": "#93000a", "secondary-fixed": "#e9ddff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-desktop": "3rem", "space-xl": "2.5rem", "gutter-desktop": "1.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "margin-tablet": "2rem", "space-md": "1rem", "gutter": "1rem", "margin": "1rem" }, fontFamily: { "label-lg": ["Hanken Grotesk"], "body-sm": ["Hanken Grotesk"], "headline-xl": ["Sora"], "headline-xl-mobile": ["Sora"], "headline-lg": ["Sora"], "label-sm": ["Hanken Grotesk"], "label-md": ["Hanken Grotesk"], "headline-md": ["Sora"], "body-lg": ["Hanken Grotesk"], "headline-lg-mobile": ["Sora"], "body-md": ["Hanken Grotesk"], "headline-sm": ["Sora"] }, fontSize: { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.04em", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen pt-safe pb-safe"><main class="flex flex-col relative w-full bg-surface min-h-screen"><div class="flex flex-col w-full px-margin pb-space-xl">
+<!-- Top Utility Bar: Progress Indicator & Skip Action -->
+<div class="flex items-center justify-between w-full py-space-sm">
+<div class="flex items-center space-x-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse shadow-sm"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Onboarding • Stage 01</span>
+</div>
+<button class="group flex items-center space-x-1 px-space-sm py-1 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors" type="button">
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">Skip</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</button>
+</div>
+<!-- Hero Visual Stage: Esports Arena Hologram & Floating Quiz Cards -->
+<div class="relative w-full aspect-[4/3] rounded-xl bg-surface-container-low overflow-hidden mt-space-sm flex items-center justify-center shadow-xl">
+<!-- Atmospheric Ambient Glows -->
+<div class="absolute -top-12 -left-12 w-44 h-44 rounded-full bg-secondary-container/40 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -right-10 w-44 h-44 rounded-full bg-primary-container/30 blur-3xl pointer-events-none"></div>
+<!-- Central Arena Hologram Visual -->
+<div class="relative w-36 h-36 rounded-full bg-surface-container-high/80 p-1 flex items-center justify-center shadow-lg">
+<img class="w-full h-full object-cover rounded-full mix-blend-screen" data-alt="Futuristic glowing 3D academic esports trophy with neon violet and cyan cybernetic circuit rings, dark midnight purple background, holographic volumetric lighting, volumetric university insignia shield, hyper-detailed rendering" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcZyZ5WXQ6RO9rCAASOaBmWhvJyLdefAiB58Yk0IsMCnPxvbPOkBgZRBRgvRf7k5e1efoD0XDuY_6PuTZJ8HupjVdnD3s0oqd-fyGzbfDOltaE4-98Gegv1zvsdrtgl-oUxveSgtQ-FXSM343-NZk5bXCkk_Ai3FxwI5jFO7sMet3T3tKI1s1tptU6wlTlYqykpXjX8Xe_lB21CHbtGexS7crozW9FXcOYE1YLvsQ"/>
+<!-- Center Trophy Glyph -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest/90 flex items-center justify-center text-primary shadow-md">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+</div>
+</div>
+</div>
+<!-- Telemetry Badges Floating -->
+<!-- Top Left: XP Multiplier -->
+<div class="absolute top-4 left-4 flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest/90 backdrop-blur-md shadow-md transform -rotate-3">
+<span class="material-symbols-outlined text-tertiary text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-sm text-label-sm text-tertiary">2.5X XP BOOST</span>
+</div>
+<!-- Top Right: Live Match Pill -->
+<div class="absolute top-4 right-4 flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest/90 backdrop-blur-md shadow-md transform rotate-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+<span class="font-label-sm text-label-sm text-on-surface">3.8K RIVALS LIVE</span>
+</div>
+<!-- Floating Interactive Trivia Pill 1: Algorithms (Bottom Left) -->
+<div class="absolute bottom-5 left-3 flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-surface-container-highest/95 backdrop-blur-md shadow-lg transform -translate-y-1">
+<div class="w-6 h-6 rounded-md bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[15px]">code_blocks</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold truncate">Algorithms</span>
+<span class="font-label-sm text-label-sm text-primary">+50 XP CLUTCH</span>
+</div>
+</div>
+<!-- Floating Interactive Trivia Pill 2: Physics Blitz (Right Side) -->
+<div class="absolute bottom-10 right-3 flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-surface-container-highest/95 backdrop-blur-md shadow-lg transform translate-y-0.5">
+<div class="w-6 h-6 rounded-md bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[15px]">science</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold truncate">Physics Blitz</span>
+<div class="flex items-center space-x-1">
+<span class="material-symbols-outlined text-tertiary text-[11px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-tertiary">Rank #1 Duo</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Editorial Section: Headline & Body Copy -->
+<div class="flex flex-col items-center text-center mt-space-lg">
+<div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-secondary-container/20 mb-space-sm">
+<span class="material-symbols-outlined text-secondary text-[16px]">school</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Varsity Trivia Circuit</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
+      Learn. Play. <span class="text-primary">Compete.</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-sm max-w-xs">
+      Challenge yourself with exciting quizzes, compete with friends in real-time battles, and become the ultimate university quiz champion.
+    </p>
+</div>
+<!-- Interactive Pillars & Key Match Mechanics -->
+<div class="flex flex-col space-y-2 mt-space-lg">
+<!-- Pillar 1: Real-time 1v1 Arena -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-all">
+<div class="flex items-center space-x-3 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">electric_bolt</span>
+</div>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Real-time 1v1 Arena</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Fast-paced synchronous duels</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-low text-primary-fixed-dim">INSTANT</span>
+</div>
+<!-- Pillar 2: Campus Leaderboard -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-all">
+<div class="flex items-center space-x-3 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Campus Leaderboard</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Represent your faculty prestige</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-low text-tertiary">TIER S</span>
+</div>
+<!-- Pillar 3: Academic Disciplines -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-all">
+<div class="flex items-center space-x-3 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-label-lg text-label-lg text-on-surface truncate">12+ Academic Disciplines</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">STEM, humanities, law, &amp; finance</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-low text-secondary-fixed-dim">UPDATED</span>
+</div>
+</div>
+<!-- Pagination Dot Micro-Telemetry -->
+<div class="flex items-center justify-center space-x-2 my-space-lg">
+<!-- Active Stage: Electric Violet Capsule -->
+<div class="w-6 h-2 rounded-full bg-secondary shadow-md transition-all"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest transition-all"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest transition-all"></div>
+</div>
+<!-- Primary Action Container & Login Fallback -->
+<div class="flex flex-col items-center w-full space-y-3">
+<!-- Primary CTA: High-intensity Gradient Glow Button -->
+<button class="relative group w-full py-3.5 px-6 rounded-lg bg-gradient-to-r from-secondary-container via-primary-container to-primary flex items-center justify-center space-x-2 shadow-lg active:scale-95 transition-transform" id="startJourneyBtn" type="button">
+<span class="font-label-lg text-label-lg text-on-primary font-bold tracking-wide">Start Your Journey</span>
+<span class="material-symbols-outlined text-on-primary text-[20px] group-hover:translate-x-1 transition-transform">bolt</span>
+</button>
+<!-- Secondary Login Row -->
+<div class="flex items-center justify-center space-x-1.5 py-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Already have an account?</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline font-bold transition-all" type="button">
+        Log In
+      </button>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for CTA button feedback
+  document.getElementById('startJourneyBtn')?.addEventListener('click', function(e) {
+    const btn = e.currentTarget;
+    btn.classList.add('opacity-90');
+    setTimeout(() => btn.classList.remove('opacity-90'), 150);
+  });
+</script></main></body></html>

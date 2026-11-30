@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,400&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#101320;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-fixed-dim": "#d0bcff", "on-secondary-fixed-variant": "#5516be", "on-secondary": "#3c0091", "tertiary-fixed-dim": "#ffb95f", "on-secondary-container": "#c4abff", "on-tertiary-container": "#563400", "on-primary-fixed": "#001f26", "surface-tint": "#4cd7f6", "surface-bright": "#363847", "primary": "#4cd7f6", "surface-container-low": "#181b28", "surface-dim": "#101320", "inverse-primary": "#00687a", "surface-container-high": "#262937", "surface-container-lowest": "#0a0d1a", "on-background": "#e0e1f4", "inverse-surface": "#e0e1f4", "on-secondary-fixed": "#23005c", "outline-variant": "#3d494c", "surface-variant": "#313443", "on-error-container": "#ffdad6", "on-primary": "#003640", "error": "#ffb4ab", "on-primary-container": "#00424f", "on-primary-fixed-variant": "#004e5c", "secondary": "#d0bcff", "primary-fixed-dim": "#4cd7f6", "on-surface-variant": "#bcc9cd", "on-tertiary-fixed-variant": "#653e00", "tertiary-container": "#e79400", "tertiary-fixed": "#ffddb8", "background": "#101320", "surface": "#101320", "surface-container-highest": "#313443", "tertiary": "#ffb95f", "on-surface": "#e0e1f4", "surface-container": "#1c1f2d", "outline": "#869397", "inverse-on-surface": "#2d303e", "primary-container": "#06b6d4", "secondary-container": "#571bc1", "on-tertiary": "#472a00", "on-error": "#690005", "on-tertiary-fixed": "#2a1700", "primary-fixed": "#acedff", "error-container": "#93000a", "secondary-fixed": "#e9ddff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-desktop": "3rem", "space-xl": "2.5rem", "gutter-desktop": "1.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "margin-tablet": "2rem", "space-md": "1rem", "gutter": "1rem", "margin": "1rem" }, fontFamily: { "label-lg": ["Hanken Grotesk"], "body-sm": ["Hanken Grotesk"], "headline-xl": ["Sora"], "headline-xl-mobile": ["Sora"], "headline-lg": ["Sora"], "label-sm": ["Hanken Grotesk"], "label-md": ["Hanken Grotesk"], "headline-md": ["Sora"], "body-lg": ["Hanken Grotesk"], "headline-lg-mobile": ["Sora"], "body-md": ["Hanken Grotesk"], "headline-sm": ["Sora"] }, fontSize: { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.04em", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.25)]"><div class="h-16 px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="BrainBattle Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDEl2sj2W72zhLO-K5RG_n7Rq7uBKCrJKMtu81_FOFIBO2YXkqzDwX0gPzy_uflIVxD5NHqGOZFZljc-rZkc0IQ57SC0r67Kx9YmQcdQe4wwkQbhJonZnN0PoR9iPbZurEJ_ad8u1zt_Pb3LUxcu1mD_Sa3PtTwJSScQBQ483j1Uvj_bkXZr8TjZv0eGYq3GFxw0vivPx08bQQ2I8tBxFhoGgHg0gm0aFuzoiU9Uz4"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface leading-none">BrainBattle</span><span class="font-label-sm text-label-sm text-primary uppercase tracking-widest leading-none mt-1">Home</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(255,185,95,0.8)]"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface min-h-screen"><div class="flex flex-col w-full px-space-md gap-space-lg">
+<!-- Top Greeting & Player Status Card -->
+<section class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex flex-col min-w-0">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight truncate">
+          Hey, Laiba! 👋
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Ready for today's academic challenge?
+        </p>
+</div>
+<!-- Player Level & XP Micro Badge -->
+<div class="flex flex-col items-end shrink-0 pl-space-sm">
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high shadow-[0_0_16px_rgba(76,215,246,0.3)]">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="font-label-md text-label-md text-primary tracking-wide">Lvl 18 Master</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary mt-1 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+          Season Rank #4
+        </span>
+</div>
+</div>
+</section>
+<!-- Hero Banner: Daily Academic Challenge -->
+<section class="relative overflow-hidden rounded-xl bg-gradient-to-br from-surface-container-high via-surface-container to-secondary-container/40 p-space-lg shadow-xl shadow-surface-container-lowest/50">
+<!-- Ambient Brain/Circuit Grid Overlay -->
+<div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-6 -bottom-6 w-36 h-36 rounded-full bg-secondary/15 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-space-md">
+<!-- Tag & Streak Indicator -->
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-sm text-label-sm uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+          Featured Blitz
+        </span>
+<div class="flex items-center gap-1 text-tertiary font-label-md text-label-md bg-surface-container-lowest/60 px-2.5 py-0.5 rounded-full backdrop-blur-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+          6-Day Streak
+        </div>
+</div>
+<!-- Challenge Title & Description -->
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug">
+          Daily Challenge: Data Structures Blitz
+        </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Master binary trees, graph traversals, and dynamic queues under tournament time-trial pressure.
+        </p>
+</div>
+<!-- Rewards & Stats Pill Bar -->
+<div class="flex flex-wrap items-center gap-2 py-1">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest/70 text-on-surface backdrop-blur-sm">
+<span class="material-symbols-outlined text-[15px] text-primary" style="font-variation-settings: 'FILL' 1;">diamond</span>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim">+250 XP</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest/70 text-on-surface-variant backdrop-blur-sm">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">timer</span>
+<span class="font-label-sm text-label-sm">5 Mins</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest/70 text-tertiary backdrop-blur-sm">
+<span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim">Varsity Token</span>
+</div>
+</div>
+<!-- Glowing Primary Action CTA -->
+<button class="w-full mt-1 py-3.5 px-space-md rounded-xl bg-gradient-to-r from-secondary-container via-primary-container to-primary text-on-primary font-label-lg text-label-lg uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(76,215,246,0.35)] active:scale-[0.98] transition-transform duration-150" id="start-daily-btn">
+<span>Start Quiz Now</span>
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">play_arrow</span>
+</button>
+</div>
+</section>
+<!-- Weekly XP Progress & Telemetry Widget -->
+<section class="flex flex-col gap-space-sm p-space-md rounded-xl bg-surface-container-low shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-primary">trending_up</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Weekly Goal</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">school</span>
+        Top 5% in University
+      </div>
+</div>
+<!-- Progress Stats -->
+<div class="flex items-baseline justify-between pt-1">
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">1,850</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 2,500 XP</span>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-bold">74%</span>
+</div>
+<!-- Glowing XP Track -->
+<div class="relative w-full h-3 rounded-full bg-surface-container-lowest overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-secondary via-primary-container to-primary shadow-[0_0_12px_rgba(76,215,246,0.7)]" style="width: 74%;"></div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant pt-1 font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">flag</span>
+        650 XP to Silver Tier IV
+      </span>
+<span class="font-label-sm text-label-sm text-outline">Resets Sun 23:59</span>
+</div>
+</section>
+<!-- Quick Action Grid (2x2) -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Match Hub</h2>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Instant Queue</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Solo Practice -->
+<button class="relative flex flex-col items-start p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-left group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center mb-space-sm group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px] text-primary">target</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Solo Practice</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">12 categories</span>
+<div class="absolute top-space-md right-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline-variant">chevron_right</span>
+</div>
+</button>
+<!-- Multiplayer Battle -->
+<button class="relative flex flex-col items-start p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-left group overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-16 h-16 rounded-full bg-error-container/20 blur-xl pointer-events-none"></div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center mb-space-sm group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px] text-error">sports_esports</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">1v1 Duel</span>
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+</div>
+<span class="font-body-sm text-body-sm text-error mt-0.5 font-bold">Live Now</span>
+<div class="absolute top-space-md right-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline-variant">chevron_right</span>
+</div>
+</button>
+<!-- Challenge Friends -->
+<button class="relative flex flex-col items-start p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-left group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center mb-space-sm group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px] text-secondary">group</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Friends</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_6px_#4cd7f6]"></span>
+<span class="font-body-sm text-body-sm text-primary">3 online</span>
+</div>
+<div class="absolute top-space-md right-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline-variant">chevron_right</span>
+</div>
+</button>
+<!-- Daily Blitz -->
+<button class="relative flex flex-col items-start p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-left group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center mb-space-sm group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px] text-tertiary">bolt</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Daily Blitz</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold uppercase tracking-wider mt-0.5">New Round</span>
+<div class="absolute top-space-md right-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline-variant">chevron_right</span>
+</div>
+</button>
+</div>
+</section>
+<!-- Subject Cards: Explore Academic Categories -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Explore Categories</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Collegiate Tournament Ladders</span>
+</div>
+<a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-0.5" href="#">
+        View All
+        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Academic Cards Horizontal Scroll Deck -->
+<div class="flex gap-space-sm overflow-x-auto pb-space-xs -mx-space-md px-space-md no-scrollbar">
+<!-- Computer Science Card -->
+<div class="flex flex-col justify-between w-64 shrink-0 p-space-md rounded-xl bg-surface-container-low shadow-md relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary/10 blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[26px] text-primary">terminal</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/15 text-primary font-label-sm text-label-sm">85% Mastery</span>
+</div>
+<div class="mt-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Computer Science</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">48 Arena Quizzes</p>
+</div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary h-full rounded-full shadow-[0_0_8px_#4cd7f6]" style="width: 85%;"></div>
+</div>
+</div>
+<!-- Mathematics Card -->
+<div class="flex flex-col justify-between w-64 shrink-0 p-space-md rounded-xl bg-surface-container-low shadow-md relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-secondary/15 blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[26px] text-secondary">square_foot</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm">62% Mastery</span>
+</div>
+<div class="mt-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Mathematics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">34 Arena Quizzes</p>
+</div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-secondary h-full rounded-full shadow-[0_0_8px_#d0bcff]" style="width: 62%;"></div>
+</div>
+</div>
+<!-- Programming Card -->
+<div class="flex flex-col justify-between w-64 shrink-0 p-space-md rounded-xl bg-surface-container-low shadow-md relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary-container/20 blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[26px] text-primary-fixed-dim">keyboard</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary-fixed-dim font-label-sm text-label-sm">91% Mastery</span>
+</div>
+<div class="mt-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Programming</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">52 Arena Quizzes</p>
+</div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary-container h-full rounded-full shadow-[0_0_8px_#06b6d4]" style="width: 91%;"></div>
+</div>
+</div>
+<!-- Physics Card -->
+<div class="flex flex-col justify-between w-64 shrink-0 p-space-md rounded-xl bg-surface-container-low shadow-md relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-tertiary/15 blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[26px] text-tertiary">offline_bolt</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary-fixed-dim font-label-sm text-label-sm">45% Mastery</span>
+</div>
+<div class="mt-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Physics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">29 Arena Quizzes</p>
+</div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-tertiary h-full rounded-full shadow-[0_0_8px_#ffb95f]" style="width: 45%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity Feed -->
+<section class="flex flex-col gap-space-sm mb-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Arena Activity</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Live Log</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- Activity Item 1: Duel Victory -->
+<div class="flex items-center gap-space-md p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px] text-primary" style="font-variation-settings: 'FILL' 1;">trophy</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between gap-1">
+<span class="font-headline-sm text-body-lg text-on-surface font-semibold truncate">Defeated Alex M.</span>
+<span class="font-label-sm text-label-sm text-primary font-bold shrink-0">+120 XP</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Algorithms 1v1 Varsity Ladder</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline shrink-0">2h ago</span>
+</div>
+<!-- Activity Item 2: Badge Unlocked -->
+<div class="flex items-center gap-space-md p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px] text-tertiary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between gap-1">
+<span class="font-headline-sm text-body-lg text-on-surface font-semibold truncate">Earned “Quiz Master” Badge</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold shrink-0">Tier II</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Completed 50 tournament blitz rounds</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline shrink-0">Yesterday</span>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Simple micro-interaction for the start daily button
+  document.getElementById('start-daily-btn')?.addEventListener('click', function() {
+    this.classList.add('scale-95');
+    setTimeout(() => {
+      this.classList.remove('scale-95');
+      // Visual feedback pulse
+      const originalText = this.innerHTML;
+      this.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span><span>Entering Arena...</span>';
+      setTimeout(() => {
+        this.innerHTML = originalText;
+      }, 1200);
+    }, 150);
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.4)]" data-active-classes="text-primary relative after:content-[''] after:absolute after:bottom-1 after:w-8 after:h-0.5 after:bg-primary after:rounded-full after:shadow-[0_0_10px_#4cd7f6]"><div class="h-16 px-space-md flex items-center justify-around"><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 transition-all text-primary relative after:content-[''] after:absolute after:bottom-1 after:w-8 after:h-0.5 after:bg-primary after:rounded-full after:shadow-[0_0_10px_#4cd7f6]" data-path="home" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-sm text-label-sm tracking-wide">Home</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 text-on-surface-variant hover:text-on-surface transition-all" data-path="play" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-[24px] text-primary drop-shadow-[0_0_8px_rgba(76,215,246,0.6)]">sports_esports</span></div><span class="font-label-sm text-label-sm tracking-wide text-primary">Play</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 text-on-surface-variant hover:text-on-surface transition-all" data-path="leaderboard" href="#"><span class="material-symbols-outlined text-[22px]">trophy</span><span class="font-label-sm text-label-sm tracking-wide">Leaderboard</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 text-on-surface-variant hover:text-on-surface transition-all" data-path="profile" href="#"><span class="material-symbols-outlined text-[22px]">person</span><span class="font-label-sm text-label-sm tracking-wide">Profile</span></a></div></nav></body></html>

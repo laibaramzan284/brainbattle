@@ -1,0 +1,6 @@
+{
+  "name": "BrainBattle",
+  "description": "Collegiate Academic Esports & Trivia Arena — Challenge Your Mind. Beat the Competition.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
