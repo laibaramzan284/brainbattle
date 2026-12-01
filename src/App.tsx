@@ -1,271 +1,433 @@
-import { useState } from 'react';
-import { AppShell } from './components/AppShell';
-import { AuthScreen } from './components/AuthScreen';
-import { HomeDashboard } from './components/HomeDashboard';
-import { LeaderboardView } from './components/LeaderboardView';
-import { OnboardingScreen } from './components/OnboardingScreen';
-import { PlayHub } from './components/PlayHub';
-import { ProfileView } from './components/ProfileView';
-import { QuizArena } from './components/QuizArena';
-import { SplashScreen } from './components/SplashScreen';
+import { Sparkles } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AchievementsPage } from './components/AchievementsPage';
+import { AppLayout } from './components/AppLayout';
+import { Dashboard } from './components/Dashboard';
+import { LeaderboardPage } from './components/LeaderboardPage';
+import { Modal } from './components/Modal';
+import { PlayPage } from './components/PlayPage';
+import { ProfilePage } from './components/ProfilePage';
+import { QuizEngine } from './components/QuizEngine';
+import { ResultCard } from './components/ResultCard';
+import { SettingsModal } from './components/SettingsModal';
+import { Toast } from './components/Toast';
 import {
-  buildQuizQuestions,
-  INITIAL_ACTIVITY,
-  INITIAL_LEADERBOARD,
-  INITIAL_NOTIFICATIONS,
-  INITIAL_USER_PROFILE,
-  QUIZ_CATEGORIES,
+  ACHIEVEMENTS,
+  getDailyChallengeConfig,
+  SUBJECTS,
 } from './data/quizData';
 import {
-  ActivityItem,
-  ArenaMode,
-  ArenaSessionConfig,
-  FriendRival,
-  LeaderboardEntry,
-  NotificationItem,
-  QuizCategory,
-  ScreenId,
+  AppSettings,
+  BrainBattleState,
+  Difficulty,
+  NavPageId,
+  QuizMode,
+  QuizResultRecord,
+  SimulatedOpponent,
+  SubjectId,
+  ToastMessage,
   UserProfile,
 } from './types/brainbattle';
+import { computeLevelInfo } from './utils/levelSystem';
+import { playSoundEffect } from './utils/sound';
+import { loadAppState, resetAppState, saveAppState } from './utils/storage';
+
+interface ActiveQuizConfig {
+  sessionKey: number;
+  mode: QuizMode;
+  subject: SubjectId | 'mixed';
+  difficulty: Difficulty;
+  count: number;
+  title: string;
+  opponent?: SimulatedOpponent;
+}
 
 export default function App() {
-  const [screen, setScreen] = useState<ScreenId>('splash');
-  const [authInitialMode, setAuthInitialMode] = useState<'login' | 'signup'>('login');
-  const [user, setUser] = useState<UserProfile>(INITIAL_USER_PROFILE);
-  const [categories, setCategories] = useState<QuizCategory[]>(QUIZ_CATEGORIES);
-  const [activities, setActivities] = useState<ActivityItem[]>(INITIAL_ACTIVITY);
-  const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
-  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>(INITIAL_LEADERBOARD);
-  const [activeSession, setActiveSession] = useState<ArenaSessionConfig | null>(null);
+  const [state, setState] = useState<BrainBattleState>(() => loadAppState());
+  const [activePage, setActivePage] = useState<NavPageId>('home');
+  const [playInitialSubject, setPlayInitialSubject] =
+    useState<SubjectId>('computer-science');
+  const [playInitialMode, setPlayInitialMode] = useState<QuizMode>('solo');
+  const [activeQuiz, setActiveQuiz] = useState<ActiveQuizConfig | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [inspectedHistory, setInspectedHistory] =
+    useState<QuizResultRecord | null>(null);
+  const [levelUpCelebration, setLevelUpCelebration] = useState<{
+    newLevel: number;
+    title: string;
+  } | null>(null);
+  const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
-  const handleAuthenticate = (payload: {
-    name: string;
-    email: string;
-    university: string;
+  // Sync dark/light class on <html>
+  useEffect(() => {
+    const root = document.documentElement;
+    if (state.settings.theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [state.settings.theme]);
+
+  // Persist to LocalStorage whenever state updates
+  useEffect(() => {
+    saveAppState(state);
+  }, [state]);
+
+  const pushToast = useCallback(
+    (title: string, description?: string, tone: ToastMessage['tone'] = 'info') => {
+      const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      setToasts((prev) => [...prev, { id, title, description, tone }]);
+      window.setTimeout(() => {
+        setToasts((prev) => prev.filter((t) => t.id !== id));
+      }, 4200);
+    },
+    []
+  );
+
+  // Compute progress percentage per subject from completed quizzes
+  const subjectProgress = useMemo(() => {
+    const map = {} as Record<SubjectId, number>;
+    for (const s of SUBJECTS) {
+      const entries = state.history.filter((h) => h.subject === s.id);
+      if (entries.length === 0) {
+        map[s.id] = 0;
+      } else {
+        const bestOrAvg = Math.round(
+          entries.reduce((sum, e) => sum + e.accuracy, 0) / entries.length
+        );
+        map[s.id] = Math.min(100, Math.max(bestOrAvg, Math.min(100, entries.length * 15)));
+      }
+    }
+    return map;
+  }, [state.history]);
+
+  const handleLaunchQuiz = (config: {
+    mode: QuizMode;
+    subject: SubjectId | 'mixed';
+    difficulty: Difficulty;
+    count: number;
+    title: string;
+    opponent?: SimulatedOpponent;
   }) => {
-    setUser((prev) => ({
-      ...prev,
-      name: payload.name,
-      email: payload.email,
-      university: payload.university,
-    }));
-    setLeaderboard((prev) =>
-      prev.map((entry) =>
-        entry.isCurrentUser
-          ? { ...entry, name: payload.name, university: payload.university }
-          : entry
-      )
-    );
-    setScreen('home');
-  };
-
-  const handleStartQuiz = (
-    mode: ArenaMode,
-    categoryId: string,
-    rival?: FriendRival
-  ) => {
-    const cat = categories.find((c) => c.id === categoryId) || categories[0];
-    const questionCount = mode === 'daily' ? 5 : 5;
-    const questions = buildQuizQuestions(cat.id, questionCount);
-    const title =
-      mode === 'daily'
-        ? 'Daily Challenge: Data Structures Blitz'
-        : mode === 'duel' && rival
-          ? `1v1 Duel vs. ${rival.name}`
-          : `${cat.name} Practice`;
-
-    setActiveSession({
-      mode,
-      categoryId: cat.id,
-      title,
-      rival,
-      questions,
-      bountyPerQuestion: mode === 'daily' ? 50 : mode === 'duel' ? 60 : 40,
+    setActiveQuiz({
+      ...config,
+      sessionKey: Date.now(),
     });
-    setScreen('arena');
   };
 
-  const handleArenaComplete = (summary: {
-    correctCount: number;
-    totalQuestions: number;
-    earnedXp: number;
-    duelWon?: boolean;
-    rivalScore?: number;
-    playerScore: number;
-  }) => {
-    if (!activeSession) {
-      setScreen('home');
-      return;
+  const handleStartDailyChallenge = () => {
+    const daily = getDailyChallengeConfig();
+    handleLaunchQuiz({
+      mode: 'daily',
+      subject: daily.subject,
+      difficulty: daily.difficulty,
+      count: daily.count,
+      title: daily.title,
+    });
+  };
+
+  const handleFinishQuiz = (draftResult: QuizResultRecord): QuizResultRecord => {
+    const prevLevel = computeLevelInfo(state.totalXp).level;
+    const todayKey = new Date().toISOString().slice(0, 10);
+
+    // Update streak
+    let nextStreak = state.dailyStreak;
+    if (state.lastPlayedDate !== todayKey) {
+      if (state.lastPlayedDate) {
+        const prevDate = new Date(state.lastPlayedDate);
+        const currDate = new Date(todayKey);
+        const diffDays = Math.round(
+          (currDate.getTime() - prevDate.getTime()) / (1000 * 60 * 60 * 24)
+        );
+        nextStreak = diffDays === 1 ? state.dailyStreak + 1 : 1;
+      } else {
+        nextStreak = 1;
+      }
     }
 
-    const bonusXp =
-      activeSession.mode === 'daily' && summary.correctCount >= 3 ? 100 : 0;
-    const totalAddedXp = summary.earnedXp + bonusXp;
+    const nextHistory = [draftResult, ...state.history];
+    const nextBattlesWon =
+      state.battlesWon + (draftResult.opponent?.wonByPlayer ? 1 : 0);
+    const nextQuestionsAnswered =
+      state.questionsAnswered +
+      (draftResult.correctCount + draftResult.incorrectCount);
 
-    setUser((prev) => {
-      const nextTotalXp = prev.totalXp + totalAddedXp;
-      const nextWeeklyXp = prev.weeklyXp + totalAddedXp;
-      const nextLevel = Math.max(prev.level, 18 + Math.floor((nextTotalXp - 14850) / 500));
-      const newRank =
-        nextTotalXp >= 16420
-          ? 1
-          : nextTotalXp >= 15890
-            ? 2
-            : nextTotalXp >= 15210
-              ? 3
-              : 4;
-
-      return {
-        ...prev,
-        totalXp: nextTotalXp,
-        weeklyXp: nextWeeklyXp,
-        level: nextLevel,
-        seasonRank: newRank,
-        duelsWon: summary.duelWon ? prev.duelsWon + 1 : prev.duelsWon,
-        quizzesCompleted: prev.quizzesCompleted + 1,
-        accuracyPct: Math.min(
-          99,
-          Math.round(
-            (prev.accuracyPct * 0.85) +
-              ((summary.correctCount / summary.totalQuestions) * 100 * 0.15)
-          )
-        ),
-      };
-    });
-
-    // Update category mastery
-    setCategories((prev) =>
-      prev.map((cat) =>
-        cat.id === activeSession.categoryId
-          ? {
-              ...cat,
-              mastery: Math.min(
-                100,
-                cat.mastery + Math.max(1, Math.round(summary.correctCount * 1.2))
-              ),
-              quizCount: cat.quizCount + 1,
-            }
-          : cat
-      )
+    // Evaluate achievements
+    const distinctSubjects = new Set(
+      nextHistory
+        .map((h) => h.subject)
+        .filter((s) => s !== 'mixed')
     );
 
-    // Update leaderboard user XP
-    setLeaderboard((prev) =>
-      prev.map((entry) =>
-        entry.isCurrentUser ? { ...entry, xp: entry.xp + totalAddedXp } : entry
-      )
+    const avgSecPerQ =
+      draftResult.timeTakenSec / Math.max(1, draftResult.questionCount);
+
+    const newlyUnlocked: string[] = [];
+    const checkUnlock = (id: string, condition: boolean) => {
+      if (condition && !state.unlockedAchievementIds.includes(id)) {
+        newlyUnlocked.push(id);
+      }
+    };
+
+    checkUnlock('first-quiz', nextHistory.length >= 1);
+    checkUnlock('quiz-master', nextHistory.length >= 10);
+    checkUnlock('perfect-score', draftResult.accuracy === 100);
+    checkUnlock('battle-champion', nextBattlesWon >= 1);
+    checkUnlock('knowledge-explorer', distinctSubjects.size >= 4);
+    checkUnlock('five-day-streak', nextStreak >= 5);
+    checkUnlock('ten-day-streak', nextStreak >= 10);
+    checkUnlock(
+      'speed-solver',
+      avgSecPerQ <= 8 && draftResult.accuracy >= 80
     );
+    checkUnlock('hundred-questions', nextQuestionsAnswered >= 100);
 
-    // Prepend live activity item
-    const activityTitle =
-      activeSession.mode === 'duel' && activeSession.rival
-        ? summary.duelWon
-          ? `Defeated ${activeSession.rival.name}`
-          : `Dueled ${activeSession.rival.name}`
-        : `Completed ${activeSession.title}`;
+    const achievementBonusXp = newlyUnlocked.reduce((sum, id) => {
+      const def = ACHIEVEMENTS.find((a) => a.id === id);
+      return sum + (def?.xpReward || 0);
+    }, 0);
 
-    setActivities((prev) => [
-      {
-        id: `act-${Date.now()}`,
-        title: activityTitle,
-        subtitle: `${summary.correctCount}/${summary.totalQuestions} accurate · Live Arena`,
-        reward: `+${totalAddedXp} XP`,
-        timestamp: 'Just now',
-        icon: activeSession.mode === 'duel' ? 'trophy' : 'bolt',
-        tone: activeSession.mode === 'daily' ? 'tertiary' : 'primary',
-      },
-      ...prev.slice(0, 5),
-    ]);
+    const finalizedResult: QuizResultRecord = {
+      ...draftResult,
+      newlyUnlockedAchievements: newlyUnlocked,
+    };
 
-    setActiveSession(null);
-    setScreen('home');
+    const nextTotalXp = state.totalXp + draftResult.xpEarned + achievementBonusXp;
+    const nextWeeklyXp = state.weeklyXp + draftResult.xpEarned + achievementBonusXp;
+    const nextLevelInfo = computeLevelInfo(nextTotalXp);
+
+    setState((prev) => ({
+      ...prev,
+      totalXp: nextTotalXp,
+      weeklyXp: nextWeeklyXp,
+      dailyStreak: nextStreak,
+      lastPlayedDate: todayKey,
+      battlesWon: nextBattlesWon,
+      questionsAnswered: nextQuestionsAnswered,
+      unlockedAchievementIds: [
+        ...prev.unlockedAchievementIds,
+        ...newlyUnlocked,
+      ],
+      history: [finalizedResult, ...prev.history],
+      notifications: [
+        ...(newlyUnlocked.length > 0
+          ? [
+              {
+                id: `notif-ach-${Date.now()}`,
+                title: `Achievement Unlocked!`,
+                message: newlyUnlocked
+                  .map((id) => ACHIEVEMENTS.find((a) => a.id === id)?.title || id)
+                  .join(', '),
+                time: 'Just now',
+                unread: true,
+              },
+            ]
+          : []),
+        ...prev.notifications.slice(0, 8),
+      ],
+    }));
+
+    if (nextLevelInfo.level > prevLevel) {
+      playSoundEffect('levelup', state.settings.soundEnabled);
+      setLevelUpCelebration({
+        newLevel: nextLevelInfo.level,
+        title: nextLevelInfo.title,
+      });
+    } else {
+      playSoundEffect('complete', state.settings.soundEnabled);
+    }
+
+    for (const achId of newlyUnlocked) {
+      const ach = ACHIEVEMENTS.find((a) => a.id === achId);
+      if (ach) {
+        pushToast(
+          `Achievement Unlocked: ${ach.title}`,
+          `+${ach.xpReward} XP Milestone`,
+          'success'
+        );
+      }
+    }
+
+    return finalizedResult;
   };
 
-  if (screen === 'splash') {
-    return <SplashScreen onComplete={() => setScreen('onboarding')} />;
-  }
+  const handleUpdateProfile = (nextProfile: UserProfile) => {
+    setState((prev) => ({ ...prev, profile: nextProfile }));
+    pushToast('Profile Updated', `Saved changes for ${nextProfile.name}`, 'success');
+  };
 
-  if (screen === 'onboarding') {
-    return (
-      <OnboardingScreen
-        onStartJourney={() => {
-          setAuthInitialMode('signup');
-          setScreen('auth');
-        }}
-        onLogIn={() => {
-          setAuthInitialMode('login');
-          setScreen('auth');
-        }}
-      />
-    );
-  }
+  const handleUpdateSettings = (nextSettings: AppSettings) => {
+    setState((prev) => ({ ...prev, settings: nextSettings }));
+  };
 
-  if (screen === 'auth') {
-    return (
-      <AuthScreen
-        initialMode={authInitialMode}
-        onAuthenticate={handleAuthenticate}
-        onBackToOnboarding={() => setScreen('onboarding')}
-      />
-    );
-  }
-
-  if (screen === 'arena' && activeSession) {
-    return (
-      <QuizArena
-        session={activeSession}
-        userName={user.name}
-        onExit={() => {
-          setActiveSession(null);
-          setScreen('home');
-        }}
-        onComplete={handleArenaComplete}
-      />
-    );
-  }
-
-  const activeTab: 'home' | 'play' | 'leaderboard' | 'profile' =
-    screen === 'play' || screen === 'leaderboard' || screen === 'profile'
-      ? screen
-      : 'home';
+  const handleResetAppData = () => {
+    const fresh = resetAppState();
+    setState(fresh);
+    setActiveQuiz(null);
+    setActivePage('home');
+    pushToast('App Data Reset', 'Progress restored to demo defaults.', 'info');
+  };
 
   return (
-    <AppShell
-      activeTab={activeTab}
-      onNavigate={(tab) => setScreen(tab)}
-      notifications={notifications}
-      onMarkAllRead={() =>
-        setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })))
-      }
-      onQuickStartDaily={() => handleStartQuiz('daily', 'data-structures')}
-      userName={user.name}
-    >
-      {activeTab === 'home' && (
-        <HomeDashboard
-          user={user}
-          categories={categories}
-          activities={activities}
-          onStartQuiz={handleStartQuiz}
-          onViewAllCategories={() => setScreen('play')}
-        />
-      )}
-      {activeTab === 'play' && (
-        <PlayHub categories={categories} onStartQuiz={handleStartQuiz} />
-      )}
-      {activeTab === 'leaderboard' && (
-        <LeaderboardView entries={leaderboard} userUniversity={user.university} />
-      )}
-      {activeTab === 'profile' && (
-        <ProfileView
-          user={user}
-          categories={categories}
-          onReplayOnboarding={() => setScreen('onboarding')}
-          onSignOut={() => {
-            setAuthInitialMode('login');
-            setScreen('auth');
+    <>
+      {activeQuiz ? (
+        <QuizEngine
+          key={activeQuiz.sessionKey}
+          mode={activeQuiz.mode}
+          subject={activeQuiz.subject}
+          difficulty={activeQuiz.difficulty}
+          questionCount={activeQuiz.count}
+          title={activeQuiz.title}
+          opponent={activeQuiz.opponent}
+          soundEnabled={state.settings.soundEnabled}
+          totalXp={state.totalXp}
+          dailyStreak={state.dailyStreak}
+          onFinishQuiz={handleFinishQuiz}
+          onPlayAgain={() =>
+            setActiveQuiz((prev) =>
+              prev ? { ...prev, sessionKey: Date.now() } : null
+            )
+          }
+          onExitToHome={() => {
+            setActiveQuiz(null);
+            setActivePage('home');
           }}
         />
+      ) : (
+        <AppLayout
+          activePage={activePage}
+          onNavigate={setActivePage}
+          profile={state.profile}
+          totalXp={state.totalXp}
+          dailyStreak={state.dailyStreak}
+          notifications={state.notifications}
+          notificationsEnabled={state.settings.notificationsEnabled}
+          onMarkAllRead={() =>
+            setState((prev) => ({
+              ...prev,
+              notifications: prev.notifications.map((n) => ({
+                ...n,
+                unread: false,
+              })),
+            }))
+          }
+          onOpenSettings={() => setSettingsOpen(true)}
+        >
+          {activePage === 'home' && (
+            <Dashboard
+              state={state}
+              subjectProgress={subjectProgress}
+              onNavigate={(page) => {
+                if (page === 'play') {
+                  setPlayInitialMode('solo');
+                }
+                setActivePage(page);
+              }}
+              onQuickStartQuiz={(params) => handleLaunchQuiz(params)}
+              onStartDailyChallenge={handleStartDailyChallenge}
+              onSelectSubject={(subjectId) => {
+                setPlayInitialSubject(subjectId);
+                setPlayInitialMode('solo');
+                setActivePage('play');
+              }}
+              onInspectHistoryItem={(item) => setInspectedHistory(item)}
+            />
+          )}
+
+          {activePage === 'play' && (
+            <PlayPage
+              initialSubject={playInitialSubject}
+              initialMode={playInitialMode}
+              subjectProgress={subjectProgress}
+              onLaunchQuiz={handleLaunchQuiz}
+            />
+          )}
+
+          {activePage === 'leaderboard' && <LeaderboardPage state={state} />}
+
+          {activePage === 'achievements' && <AchievementsPage state={state} />}
+
+          {activePage === 'profile' && (
+            <ProfilePage
+              state={state}
+              onUpdateProfile={handleUpdateProfile}
+              onOpenSettings={() => setSettingsOpen(true)}
+            />
+          )}
+        </AppLayout>
       )}
-    </AppShell>
+
+      {/* Settings Modal */}
+      <SettingsModal
+        isOpen={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        settings={state.settings}
+        onUpdateSettings={handleUpdateSettings}
+        onGoToEditProfile={() => setActivePage('profile')}
+        onResetAppData={handleResetAppData}
+      />
+
+      {/* History Detail Inspection Modal from Dashboard */}
+      <Modal
+        isOpen={Boolean(inspectedHistory)}
+        onClose={() => setInspectedHistory(null)}
+        title={inspectedHistory?.quizName || 'Quiz Details'}
+        subtitle={
+          inspectedHistory
+            ? `Completed on ${new Date(inspectedHistory.dateIso).toLocaleString()}`
+            : undefined
+        }
+        maxWidthClass="max-w-2xl"
+      >
+        {inspectedHistory && (
+          <ResultCard
+            result={inspectedHistory}
+            totalXp={state.totalXp}
+            dailyStreak={state.dailyStreak}
+            showActions={false}
+          />
+        )}
+      </Modal>
+
+      {/* Level-Up Celebration Modal */}
+      <Modal
+        isOpen={Boolean(levelUpCelebration)}
+        onClose={() => setLevelUpCelebration(null)}
+        title="Level Up!"
+        maxWidthClass="max-w-sm"
+      >
+        {levelUpCelebration && (
+          <div className="flex flex-col items-center text-center py-2">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-secondary-container to-primary text-on-primary flex items-center justify-center mb-4 animate-bounce shadow-lg">
+              <Sparkles className="w-8 h-8" />
+            </div>
+            <div className="font-display text-3xl font-extrabold text-primary">
+              Level {levelUpCelebration.newLevel}
+            </div>
+            <div className="text-sm font-bold text-on-surface mt-1">
+              {levelUpCelebration.title}
+            </div>
+            <p className="text-xs text-on-surface-variant mt-2">
+              Your XP progression unlocked a new BrainBattle tier. Keep the streak alive!
+            </p>
+            <button
+              type="button"
+              onClick={() => setLevelUpCelebration(null)}
+              className="mt-5 w-full py-3 rounded-xl bg-primary text-on-primary font-display font-bold text-sm"
+            >
+              Continue
+            </button>
+          </div>
+        )}
+      </Modal>
+
+      {/* Toast Stack */}
+      <Toast
+        toasts={toasts}
+        onDismiss={(id) =>
+          setToasts((prev) => prev.filter((t) => t.id !== id))
+        }
+      />
+    </>
   );
 }

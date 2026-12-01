@@ -1,110 +1,155 @@
-export type ScreenId =
-  | 'splash'
-  | 'onboarding'
-  | 'auth'
-  | 'home'
-  | 'play'
-  | 'leaderboard'
-  | 'profile'
-  | 'arena';
+export type NavPageId = 'home' | 'play' | 'leaderboard' | 'achievements' | 'profile';
 
-export type ArenaMode = 'daily' | 'solo' | 'duel';
+export type QuizMode = 'solo' | 'battle' | 'daily';
 
-export type AccentTone = 'primary' | 'secondary' | 'tertiary' | 'primary-container';
+export type Difficulty = 'Easy' | 'Medium' | 'Hard';
+
+export type SubjectId =
+  | 'computer-science'
+  | 'programming'
+  | 'mathematics'
+  | 'physics'
+  | 'english'
+  | 'general-knowledge'
+  | 'chemistry'
+  | 'information-technology';
+
+export interface SubjectInfo {
+  id: SubjectId;
+  name: string;
+  description: string;
+  availableQuizzes: number;
+  accent: 'primary' | 'secondary' | 'tertiary' | 'emerald';
+}
 
 export interface QuizQuestion {
   id: string;
-  categoryId: string;
-  subjectLabel: string;
-  difficulty: 'Foundational' | 'Intermediate' | 'Varsity';
-  prompt: string;
+  subject: SubjectId;
+  subjectName: string;
+  difficulty: Difficulty;
+  question: string;
   options: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
   explanation: string;
-  aiHint: string;
 }
 
-export interface QuizCategory {
+export interface QuestionAttempt {
+  questionId: string;
+  question: string;
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+  selectedIndex: number | null;
+  isCorrect: boolean;
+  timedOut: boolean;
+  explanation: string;
+  timeSpentSec: number;
+}
+
+export interface QuizResultRecord {
+  id: string;
+  quizName: string;
+  mode: QuizMode;
+  subject: SubjectId | 'mixed';
+  subjectName: string;
+  difficulty: Difficulty;
+  questionCount: number;
+  score: number;
+  correctCount: number;
+  incorrectCount: number;
+  unansweredCount: number;
+  accuracy: number;
+  timeTakenSec: number;
+  xpEarned: number;
+  xpBreakdown: {
+    baseXp: number;
+    completionBonus: number;
+    perfectBonus: number;
+    battleBonus: number;
+  };
+  dateIso: string;
+  opponent?: {
+    name: string;
+    university: string;
+    avatar: string;
+    score: number;
+    correctCount: number;
+    wonByPlayer: boolean;
+  };
+  attempts: QuestionAttempt[];
+  newlyUnlockedAchievements: string[];
+}
+
+export interface SimulatedOpponent {
   id: string;
   name: string;
-  icon: string;
-  quizCount: number;
-  mastery: number;
-  tone: AccentTone;
-  tagline: string;
-}
-
-export interface ActivityItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  reward: string;
-  timestamp: string;
-  icon: string;
-  tone: 'primary' | 'tertiary' | 'secondary';
-}
-
-export interface FriendRival {
-  id: string;
-  name: string;
+  username: string;
   university: string;
   level: number;
-  online: boolean;
+  avatar: string;
   specialty: string;
-  winRate: number;
-  avatarInitials: string;
+  accuracyProfile: number;
 }
 
-export interface LeaderboardEntry {
-  rank: number;
-  id: string;
-  name: string;
-  university: string;
-  level: number;
-  xp: number;
-  streak: number;
-  isCurrentUser?: boolean;
-}
-
-export interface NotificationItem {
+export interface AchievementDef {
   id: string;
   title: string;
-  body: string;
-  time: string;
-  unread: boolean;
-  icon: string;
-  tone: 'primary' | 'tertiary' | 'secondary';
+  description: string;
+  xpReward: number;
+  iconName: string;
+}
+
+export interface LeaderboardPlayer {
+  id: string;
+  name: string;
+  username: string;
+  university: string;
+  avatar: string;
+  weeklyXp: number;
+  allTimeXp: number;
+  streak: number;
+  isFriend: boolean;
+  isCurrentUser?: boolean;
 }
 
 export interface UserProfile {
   name: string;
-  email: string;
+  username: string;
   university: string;
-  level: number;
-  title: string;
-  seasonRank: number;
-  totalXp: number;
-  weeklyXp: number;
-  weeklyGoal: number;
-  streakDays: number;
-  duelsWon: number;
-  quizzesCompleted: number;
-  accuracyPct: number;
-  badges: Array<{
-    id: string;
-    name: string;
-    tier: string;
-    icon: string;
-    unlocked: boolean;
-    description: string;
-  }>;
+  avatar: string;
 }
 
-export interface ArenaSessionConfig {
-  mode: ArenaMode;
-  categoryId: string;
+export interface AppSettings {
+  theme: 'dark' | 'light';
+  soundEnabled: boolean;
+  notificationsEnabled: boolean;
+}
+
+export interface AppNotification {
+  id: string;
   title: string;
-  rival?: FriendRival;
-  questions: QuizQuestion[];
-  bountyPerQuestion: number;
+  message: string;
+  time: string;
+  unread: boolean;
+}
+
+export interface BrainBattleState {
+  profile: UserProfile;
+  totalXp: number;
+  weeklyXp: number;
+  dailyStreak: number;
+  lastPlayedDate: string | null;
+  battlesWon: number;
+  questionsAnswered: number;
+  unlockedAchievementIds: string[];
+  history: QuizResultRecord[];
+  settings: AppSettings;
+  leaderboardPlayers: LeaderboardPlayer[];
+  notifications: AppNotification[];
+}
+
+export interface ToastMessage {
+  id: string;
+  title: string;
+  description?: string;
+  tone?: 'info' | 'success' | 'warning';
 }
